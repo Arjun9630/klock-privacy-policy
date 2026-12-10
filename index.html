@@ -1,120 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Klock: Aesthetic Clock Widgets</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #08080a;
-      --surface: #121216;
-      --surface-border: rgba(255, 255, 255, 0.08);
-      --text-primary: #f4f4f6;
-      --text-secondary: #9c9ca8;
-      --accent: #ff5500;
-      --accent-soft: rgba(255, 85, 0, 0.12);
-      --dot-color: rgba(255, 255, 255, 0.06);
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Klock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #08080c;
+            --card: rgba(18, 18, 24, 0.85);
+            --border: rgba(255, 255, 255, 0.09);
+            --text: #f5f5f8;
+            --muted: #a1a1b2;
+            --orange: #ff5500;
+            --cyan: #00d2ff;
+            --crimson: #ff2a6d;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
-      background-size: 20px 20px;
-      color: var(--text-primary);
-      line-height: 1.65;
-      padding: 48px 20px 80px;
-      -webkit-font-smoothing: antialiased;
-    }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 85, 0, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(0, 210, 255, 0.12), transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(255, 42, 109, 0.1), transparent 42%),
+                radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+            background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+            color: var(--text);
+            line-height: 1.65;
+            padding: 56px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+        .card {
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
 
-    /* Header Card */
-    header {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 24px;
-      padding: 36px 32px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-    }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--crimson), var(--cyan));
+        }
 
-    header::after {
-      content: "";
-      position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(255, 85, 0, 0.18), transparent 70%);
-      pointer-events: none;
-    }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ff8547;
+            background: linear-gradient(135deg, rgba(255, 85, 0, 0.15), rgba(255, 42, 109, 0.12));
+            border: 1px solid rgba(255, 85, 0, 0.3);
+            padding: 5px 13px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--orange);
+            box-shadow: 0 0 8px var(--orange);
+        }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--surface-border);
-      color: var(--text-secondary);
-    }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #ffffff 35%, #b8c6db 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .pill.accent {
-      background: var(--accent-soft);
-      border-color: rgba(255, 85, 0, 0.3);
-      color: #ff7a33;
-    }
+        .meta {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 30px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
 
-    .dot-indicator {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+        section {
+            margin-bottom: 22px;
+            padding-left: 14px;
+            border-left: 2px solid transparent;
+        }
 
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 4vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
+        section:nth-of-type(1) {
+            border-left-color: var(--orange);
+        }
 
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      max-width: 560px;
-    }
+        section:nth-of-type(2) {
+            border-left-color: var(--cyan);
+        }
 
-    /* Highlights Strip */
-    .highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+        section:nth-of-type(3) {
+            border-left-color: var(--crimson);
+        }
+
+        section:nth-of-type(4) {
+            border-left-color: #a855f7;
+        }
+
+        section:nth-of-type(5) {
+            border-left-color: #10b981;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.35);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        a:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        footer {
+            max-width: 620px;
+            margin: 22px auto 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c6c7d;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="badge"><span class="dot"></span> 100% Offline &amp; Private</div>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Klock: Aesthetic Clock Widgets &middot; Aesthetix Studio &middot; Effective Dec 10, 2026</p>
+
+        <section>
+            <h2>No Data Collection</h2>
+            <p>Klock works completely offline. We do not collect, store, or share any personal information, usage data,
+                or device identifiers.</p>
+        </section>
+
+        <section>
+            <h2>Local Storage Only</h2>
+            <p>No account or internet connection is needed. Your widget styles, colors, and layouts stay solely on your
+                phone and are deleted if you uninstall the app.</p>
+        </section>
+
+        <section>
+            <h2>No Ads or Trackers</h2>
+            <p>Klock contains zero ads and zero third-party analytics. App purchases and refunds are handled securely by
+                Google Play.</p>
+        </section>
+
+        <section>
+            <h2>Permissions</h2>
+            <p>Klock only uses basic system permissions to keep your clock and date widgets updated on time and restore
+                them after your phone restarts.</p>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <p>Questions or feedback? Reach us at <a
+                    href="mailto:aesthetixstudio.support@gmail.com">aesthetixstudio.support@gmail.com</a>.</p>
+        </section>
+    </div>
+
+    <footer>&copy; 2026 Aesthetix Studio</footer>
+</body>
+
+</html>
